@@ -2,7 +2,7 @@
 #define GIO_REG_H
 
 #include "Std_Types.h"
-#include "Reg_Addresses.h"
+#include "Device_MemMap.h"
 
 typedef struct
 {
@@ -33,6 +33,12 @@ typedef struct
     uint32 psla;   /* Pull Select Register*/
 } Gio_PortRegisterType;
 
+typedef struct
+{
+    uint8 pin;
+    uint8 port;
+} GIO_PinMapType;
+
 #define GIO_CONFIG ((volatile Gio_ConfigRegisterType *)(GIO_BASE_ADDR))
 
 #define GIO_PORTA ((volatile Gio_PortRegisterType *)(GIO_PORTA_BASE_ADDR))
@@ -40,5 +46,47 @@ typedef struct
 #define GIO_PORTB ((volatile Gio_PortRegisterType *)(GIO_PORTB_BASE_ADDR))
 
 Gio_PortRegisterType *const ports[] = {GIO_PORTA, GIO_PORTB};
+
+enum pins
+{
+    PIN0,
+    PIN1,
+    PIN2,
+    PIN3,
+    PIN4,
+    PIN5,
+    PIN6,
+    PIN7,
+};
+
+enum ports
+{
+    PORTA,
+    PORTB,
+};
+
+const GIO_PinMapType pinMap[] = {{PIN0, PORTA},
+                                 {PIN1, PORTA},
+                                 {PIN2, PORTA},
+                                 {PIN5, PORTA},
+                                 {PIN6, PORTA},
+                                 {PIN7, PORTA},
+                                 {PIN0, PORTB},
+                                 {PIN1, PORTB},
+                                 {PIN2, PORTB},
+                                 {PIN3, PORTB}};
+
+enum enablePullUP
+{
+    PULL_EN,
+    PULL_DIS
+};
+
+enum pullUp
+{
+    PULL_DOWN,
+    PULL_UP,
+    PULL_DISABLE
+};
 
 #endif
