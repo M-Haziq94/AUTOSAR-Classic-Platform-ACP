@@ -2,6 +2,7 @@
 #define PORT_H
 
 #include "Port_Types.h"
+#include "Iomm_Reg.h"
 
 void Port_Init(const Port_ConfigType *configPtr);
 

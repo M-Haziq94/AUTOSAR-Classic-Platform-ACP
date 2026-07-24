@@ -64,18 +64,12 @@ void Port_RefreshPortDirection(void)
 
 void Port_GetVersionInfo(Std_VersionInfoType *versionInfo)
 {
+
 }
 
-void Port_SetPinMode(Port_PinType Pin, Port_PinModeType Mode)
+void Port_SetPinMode(Port_PinType pinID, Port_PinModeType Mode)
 {
-    switch (Mode)
-    {
-    case PORT_PIN_MODE_DIO:
-        /* code */
-        break;
+    uint8 pinmmrn = pinID % 4U;
 
-    default:
-        // Det_ReportError(PORT_E_PARAM_INVALID_MODE);
-        break;
-    }
+    // IOMM_PINMMR_REG->pinmmr[pinmmrn] = ;
 }
